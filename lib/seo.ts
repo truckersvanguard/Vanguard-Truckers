@@ -45,3 +45,15 @@ export const businessJsonLd = {
     { "@type": "PropertyValue", propertyID: "USDOT", value: contact.usdot },
   ],
 };
+
+// Tells Google the site's name, so results show "Vanguard Truckers"
+// instead of the bare domain.
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: SITE_NAME,
+  alternateName: ["Vanguard Truckers LLC", "vanguardtruckers.com"],
+  url: `${SITE_URL}/`,
+  publisher: { "@id": `${SITE_URL}/#business` },
+};
