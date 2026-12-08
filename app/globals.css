@@ -67,8 +67,30 @@ body {
   animation: hero-zoom 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Testimonials: one row that scrolls left forever, pauses on hover/touch */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee:active .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .pulse-dot, .hero-zoom { animation: none; }
+  /* no auto-scroll: let people swipe through the reviews instead */
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
 }

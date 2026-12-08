@@ -385,49 +385,62 @@ export function Steps() {
 }
 
 /* ---------------- TESTIMONIALS ---------------- */
+function ReviewCard({ t }: { t: (typeof testimonials)[number] }) {
+  return (
+    <figure className="flex h-full w-[300px] flex-col rounded-lg border border-line bg-white p-7 shadow-soft sm:w-[380px] md:p-8">
+      <Quote className="size-8 text-brand/25" strokeWidth={1.5} aria-hidden />
+      <div className="mt-3 flex gap-1 text-brand" aria-label={`${t.rating} out of 5 stars`}>
+        {Array.from({ length: t.rating }).map((_, s) => (
+          <Star key={s} className="size-4 fill-current" aria-hidden />
+        ))}
+      </div>
+      <blockquote className="mt-4 flex-1 leading-relaxed text-fg/85 sm:text-lg">“{t.text}”</blockquote>
+      <figcaption className="mt-6 flex items-center gap-4 border-t border-line pt-5">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand/10 font-display font-bold text-brand-dark">
+          {t.name
+            .split(" ")
+            .map((w) => w[0])
+            .join("")
+            .slice(0, 2)}
+        </span>
+        <span className="min-w-0">
+          <span className="block font-display font-bold">{t.name}</span>
+          <span className="block text-sm text-muted">Worked with Vanguard Truckers</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function Testimonials() {
   if (testimonials.length === 0) return null;
-  // 2 or 4 reviews: two per row in a narrower block; 3, 5, 6…: three per row
-  const grid = testimonials.length % 2 === 0 && testimonials.length <= 4 ? "mx-auto max-w-5xl md:grid-cols-2" : "md:grid-cols-3";
+  // One looping row. The list is repeated so each half of the track is wider than
+  // any screen; the track slides left by exactly half, then starts over seamlessly.
+  const half = [...testimonials, ...testimonials];
   return (
-    <section id="reviews" className="bg-soft py-24 md:py-28">
+    <section id="reviews" className="overflow-hidden bg-soft py-24 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeader
           badge="Testimonials"
           title="Heard on the Road"
           text="What people who work with Vanguard Truckers say."
         />
-        <div className={`mt-14 grid gap-5 ${grid}`}>
-          {testimonials.map((t, i) => (
-            <Reveal
-              key={t.name}
-              delay={i * 90}
-              className="relative flex flex-col rounded-lg border border-line bg-white p-8 shadow-soft md:p-10"
-            >
-              <Quote className="size-9 text-brand/25" strokeWidth={1.5} aria-hidden />
-              <div className="mt-4 flex gap-1 text-brand" aria-label={`${t.rating} out of 5 stars`}>
-                {Array.from({ length: t.rating }).map((_, s) => (
-                  <Star key={s} className="size-4 fill-current" aria-hidden />
-                ))}
-              </div>
-              <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-fg/85">“{t.text}”</blockquote>
-              <div className="mt-8 flex items-center gap-4 border-t border-line pt-6">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand/10 font-display text-lg font-bold text-brand-dark">
-                  {t.name
-                    .split(" ")
-                    .map((w) => w[0])
-                    .join("")
-                    .slice(0, 2)}
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-display font-bold">{t.name}</span>
-                  <span className="block text-sm text-muted">Worked with Vanguard Truckers</span>
-                </span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </div>
+      <Reveal delay={100} className="marquee mt-14">
+        <div className="marquee-track flex w-max py-2" style={{ animationDuration: `${testimonials.length * 12}s` }}>
+          {[0, 1].map((copy) =>
+            half.map((t, i) => (
+              <div
+                key={`${copy}-${i}`}
+                className="pr-5"
+                aria-hidden={copy === 1 || i >= testimonials.length ? true : undefined}
+              >
+                <ReviewCard t={t} />
+              </div>
+            )),
+          )}
+        </div>
+      </Reveal>
     </section>
   );
 }
