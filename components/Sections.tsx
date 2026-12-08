@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { ArrowRight, Check, Phone } from "lucide-react";
+import { ArrowRight, Check, Phone, Quote, Star } from "lucide-react";
 import { Reveal, CountUp, SectionHeader } from "./ui";
 import { Icon } from "./icons";
-import { heroStats, services, steps, faq, plans, fleetStats, join, contact } from "@/lib/content";
+import { heroStats, services, steps, faq, plans, fleetStats, join, contact, testimonials } from "@/lib/content";
 
 /* ---------------- HERO (full photo) ---------------- */
 export function Hero() {
@@ -273,8 +273,8 @@ export function Dispatch() {
       img="/img/v2/dispatch.webp"
       alt="Vanguard dispatchers with headsets working at route-map monitors"
       badge="Why Vanguard"
-      title="Dispatch That Has Your Back"
-      text="A team that answers, plans ahead and gets you home."
+      title="Real People. Real Support."
+      text="24/7 dispatch that knows your truck, your lanes and your home time."
     >
       <ul className="mt-8 space-y-3">
         {points.map((p, i) => (
@@ -376,6 +376,54 @@ export function Steps() {
               {i < steps.length - 1 && (
                 <ArrowRight className="absolute top-1/2 -right-5 z-10 hidden size-10 -translate-y-1/2 rounded-full border border-line bg-white p-2.5 text-brand md:block" />
               )}
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- TESTIMONIALS ---------------- */
+export function Testimonials() {
+  if (testimonials.length === 0) return null;
+  // 2 reviews sit side by side in a narrower row; 3+ use the full 3-column grid
+  const grid = testimonials.length < 3 ? "mx-auto max-w-5xl md:grid-cols-2" : "md:grid-cols-3";
+  return (
+    <section id="reviews" className="bg-soft py-24 md:py-28">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <SectionHeader
+          badge="Testimonials"
+          title="Heard on the Road"
+          text="What people who work with Vanguard Truckers say."
+        />
+        <div className={`mt-14 grid gap-5 ${grid}`}>
+          {testimonials.map((t, i) => (
+            <Reveal
+              key={t.name}
+              delay={i * 90}
+              className="relative flex flex-col rounded-lg border border-line bg-white p-8 shadow-soft md:p-10"
+            >
+              <Quote className="size-9 text-brand/25" strokeWidth={1.5} aria-hidden />
+              <div className="mt-4 flex gap-1 text-brand" aria-label={`${t.rating} out of 5 stars`}>
+                {Array.from({ length: t.rating }).map((_, s) => (
+                  <Star key={s} className="size-4 fill-current" aria-hidden />
+                ))}
+              </div>
+              <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-fg/85">“{t.text}”</blockquote>
+              <div className="mt-8 flex items-center gap-4 border-t border-line pt-6">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand/10 font-display text-lg font-bold text-brand-dark">
+                  {t.name
+                    .split(" ")
+                    .map((w) => w[0])
+                    .join("")
+                    .slice(0, 2)}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display font-bold">{t.name}</span>
+                  <span className="block text-sm text-muted">Worked with Vanguard Truckers</span>
+                </span>
+              </div>
             </Reveal>
           ))}
         </div>

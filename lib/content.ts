@@ -151,3 +151,18 @@ export const join = [
     href: "/#contact",
   },
 ];
+
+// Testimonials: real reviews, used with each person's permission.
+// Keep their words as written. Add new ones in the same shape.
+export const testimonials = [
+  {
+    name: "John Jackman",
+    rating: 5,
+    text: "Smooth experience working with Vanguard Truckers. Good communication, straightforward process, and reliable service from start to finish.",
+  },
+  {
+    name: "Elrussi Adamson",
+    rating: 5,
+    text: "Great experience with Vanguard Truckers! The team was professional, responsive, and easy to work with. I appreciate their support and communication.",
+  },
+];

@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Apply from "@/components/Apply";
 import Contact from "@/components/Contact";
-import { Hero, About, Services, Drivers, Pay, Fleet, Dispatch, Steps, Join } from "@/components/Sections";
+import { Hero, About, Services, Drivers, Pay, Fleet, Dispatch, Steps, Testimonials, Join } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -17,6 +17,7 @@ export default function Home() {
         <Fleet />
         <Pay />
         <Steps />
+        <Testimonials />
         <Join />
         <Apply />
         <Contact />
