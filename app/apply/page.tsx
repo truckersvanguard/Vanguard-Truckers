@@ -2,10 +2,18 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ApplicationWizard from "@/components/apply/ApplicationWizard";
+import { OG_IMAGE } from "@/lib/seo";
+
+const title = "Driver Application | Vanguard Truckers";
+const description =
+  "Apply to drive with Vanguard Truckers. CDL-A team and solo positions, paid every Friday, home time every 4 weeks.";
 
 export const metadata: Metadata = {
-  title: "Driver Application | Vanguard Truckers",
-  description: "Apply to drive with Vanguard Truckers. CDL-A team and solo positions, paid every Friday, home time every 4 weeks.",
+  title,
+  description,
+  alternates: { canonical: "/apply/" },
+  openGraph: { url: "/apply/", title, description, images: [{ url: OG_IMAGE, width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
 };
 
 export default function ApplyPage() {
