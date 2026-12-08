@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  verification: { google: "T3927QhCZkBZHnYUuCaJfs3HkaPdvFFrSmE3405LO4c" },
   openGraph: {
     type: "website",
     locale: "en_US",
