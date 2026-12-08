@@ -336,7 +336,7 @@ export function Pay() {
 export function Fleet() {
   return (
     <section id="fleet" className="relative isolate overflow-hidden py-28 md:py-36">
-      <Image src="/img/v2/fleet.webp" alt="" fill sizes="100vw" className="-z-20 object-cover" />
+      <Image src="/img/v2/fleet.webp" alt="Three white Vanguard semi-trucks parked at a terminal at dusk" fill sizes="100vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-navy/70" />
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeader
@@ -387,7 +387,7 @@ export function Steps() {
 export function Join() {
   return (
     <section className="relative isolate overflow-hidden bg-navy py-24 text-white md:py-28">
-      <Image src="/img/v2/highway.webp" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+      <Image src="/img/v2/highway.webp" alt="White semi-truck with trailer on a green interstate highway" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeader light badge="Join the Crew" title="Ready to Roll With Us?" />
         <div className="mt-14 grid gap-5 md:grid-cols-3">

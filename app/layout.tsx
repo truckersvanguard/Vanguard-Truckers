@@ -8,7 +8,7 @@ const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight
 
 const title = "Vanguard Truckers | Every Mile. On Time.";
 const description =
-  "Family-run carrier moving drop-and-hook freight across all 48 states. Honest pay every Friday, home time every 4 weeks, and 24/7 dispatch that picks up. Now hiring CDL-A drivers.";
+  "Vanguard Truckers is an Alabama trucking company moving drop-and-hook freight across all 48 states. 24/7 dispatch. Hiring CDL-A team and solo drivers.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
