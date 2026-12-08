@@ -68,14 +68,31 @@ export function buildMessages(form: FormName, data: Record<string, string>): str
   const first = `${title}\n\n${summary || "(no details)"}`;
   if (form === "contact") return split(first, LIMIT);
 
-  const name = esc(get("name") || "Applicant");
-  const messages = [first];
+  // One block per section. A section too long for one message is cut into
+  // pieces: split the plain text first (leaving room for &amp; etc.), then escape.
+  const blocks: string[] = [];
   for (const [k, label] of fields) {
     if (SUMMARY_KEYS.has(k) || !get(k)) continue;
-    const head = `<b>${label}</b> · ${name}\n`;
-    // split the plain text first (leaving room for &amp; etc.), then escape each piece
-    for (const part of split(get(k), 3000)) messages.push(head + esc(part));
+    // escaping can grow text up to 5x (& -> &amp;), so re-split any piece that grew too much
+    const parts = split(get(k), 3000).flatMap((p) => (esc(p).length > 3800 ? split(p, 700) : [p]));
+    parts.forEach((part, i) => {
+      blocks.push(`<b>— ${label}${i ? " (cont.)" : ""} —</b>\n${esc(part)}`);
+    });
   }
+
+  // Pack blocks into as few messages as fit; usually the whole application is one.
+  const name = esc(get("name") || "Applicant");
+  const messages: string[] = [];
+  let current = first;
+  for (const block of blocks) {
+    if (current.length + 2 + block.length > LIMIT) {
+      messages.push(current);
+      current = `🚛 <b>${name}</b> (continued)\n\n${block}`;
+    } else {
+      current += `\n\n${block}`;
+    }
+  }
+  messages.push(current);
   return messages;
 }
 
