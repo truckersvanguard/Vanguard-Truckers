@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-soft: #f5f7fa;
+  --color-mint: #ecf8f1;
+  --color-line: rgb(15 23 42 / 0.1);
+  --color-fg: #0f172a;
+  --color-muted: #5b6474;
+  --color-navy: #0b1324;
+  /* brand green: `brand` for accents, `brand-dark` for buttons/small text (AA on white) */
+  --color-brand: #04a45a;
+  --color-brand-hi: #0bbf6a;
+  --color-brand-dark: #037f46;
+  --color-brand-darker: #02693a;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+::selection {
+  background: #04a45a;
+  color: #fff;
+}
+
+.shadow-soft {
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.05),
+    0 16px 40px -16px rgb(15 23 42 / 0.16);
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(11 191 106 / 0.6); }
+  50% { box-shadow: 0 0 0 6px rgb(11 191 106 / 0); }
+}
+.pulse-dot {
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.hero-zoom {
+  animation: hero-zoom 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .pulse-dot, .hero-zoom { animation: none; }
+}
