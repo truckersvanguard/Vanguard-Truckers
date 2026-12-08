@@ -33,6 +33,7 @@ export function Hero() {
             </Reveal>
             <Reveal delay={100}>
               <h1 className="mt-6 font-display text-5xl leading-[1.04] font-extrabold tracking-tight md:text-7xl">
+                <span className="sr-only">Vanguard Truckers: </span>
                 Every Mile.
                 <br />
                 <span className="text-brand-hi">On Time.</span>

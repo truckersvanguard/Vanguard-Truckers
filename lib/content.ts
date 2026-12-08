@@ -13,9 +13,9 @@ export const contact = {
 };
 
 export const nav = [
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about/" },
   { label: "Services", href: "/#services" },
-  { label: "Drivers", href: "/#drivers" },
+  { label: "Careers", href: "/careers/" },
   { label: "Pay", href: "/#pay" },
   { label: "Fleet", href: "/#fleet" },
   { label: "Contact", href: "/#contact" },
