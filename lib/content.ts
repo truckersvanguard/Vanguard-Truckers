@@ -165,4 +165,14 @@ export const testimonials = [
     rating: 5,
     text: "Great experience with Vanguard Truckers! The team was professional, responsive, and easy to work with. I appreciate their support and communication.",
   },
+  {
+    name: "Martin Oharo",
+    rating: 5,
+    text: "Vanguard Truckers is a growing company focused on reliable freight transportation and professional service. Wishing them continued success and growth!",
+  },
+  {
+    name: "Robert Williams",
+    rating: 5,
+    text: "Clear pay ($0.75/mile solo, $0.90/mile team, paid weekly), home time every 4 weeks and 24/7 dispatch. A solid option for experienced CDL-A drivers.",
+  },
 ];

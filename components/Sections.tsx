@@ -387,8 +387,8 @@ export function Steps() {
 /* ---------------- TESTIMONIALS ---------------- */
 export function Testimonials() {
   if (testimonials.length === 0) return null;
-  // 2 reviews sit side by side in a narrower row; 3+ use the full 3-column grid
-  const grid = testimonials.length < 3 ? "mx-auto max-w-5xl md:grid-cols-2" : "md:grid-cols-3";
+  // 2 or 4 reviews: two per row in a narrower block; 3, 5, 6…: three per row
+  const grid = testimonials.length % 2 === 0 && testimonials.length <= 4 ? "mx-auto max-w-5xl md:grid-cols-2" : "md:grid-cols-3";
   return (
     <section id="reviews" className="bg-soft py-24 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
