@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Clock, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import { contact } from "@/lib/content";
-import { submitNetlifyForm } from "@/lib/forms";
+import { submitForm } from "@/lib/forms";
 import { Reveal, SectionHeader } from "./ui";
 
 const input =
@@ -17,7 +17,7 @@ export default function Contact() {
     const fd = new FormData(e.currentTarget);
     setStatus("sending");
     try {
-      await submitNetlifyForm("contact", Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v)])));
+      await submitForm("contact", Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v)])));
       setStatus("done");
     } catch {
       setStatus("failed");
@@ -75,6 +75,8 @@ export default function Contact() {
           ) : (
             <form onSubmit={onSubmit} className="grid gap-5">
               <h3 className="font-display text-2xl font-bold">Send us a message</h3>
+              {/* spam trap: hidden from people, bots fill it in */}
+              <input name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
               <label>
                 <span className="mb-1.5 block text-sm font-medium text-fg/75">
                   Full name <span className="text-brand-dark">*</span>

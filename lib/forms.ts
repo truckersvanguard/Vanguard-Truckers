@@ -1,13 +1,11 @@
-// Shared form definitions + Netlify Forms submission.
-// Netlify detects forms from the static file public/__forms.html at deploy time,
-// then accepts urlencoded POSTs to that path with a matching `form-name`.
+// Sends a form to our own server route (app/api/submit), which forwards it to
+// the company's Telegram group. The bot token never reaches the browser.
 
-export async function submitNetlifyForm(formName: string, data: Record<string, string>) {
-  const body = new URLSearchParams({ "form-name": formName, ...data }).toString();
-  const res = await fetch("/__forms.html", {
+export async function submitForm(form: "driver-application" | "contact", data: Record<string, string>) {
+  const res = await fetch("/api/submit/", {
     method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ form, data }),
   });
   if (!res.ok) throw new Error(`Form submit failed: ${res.status}`);
 }

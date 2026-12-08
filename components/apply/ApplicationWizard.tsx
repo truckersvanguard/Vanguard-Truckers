@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Loader2, Pencil } from "lucide-react";
-import { submitNetlifyForm } from "@/lib/forms";
+import { submitForm } from "@/lib/forms";
 import { contact } from "@/lib/content";
 import * as A from "@/lib/application";
 import { Area, Checks, Consent, Grid, MonthYear, Repeater, Select, StateSelect, SubHead, Text, YesNo } from "./fields";
@@ -85,14 +85,14 @@ export default function ApplicationWizard() {
     if (!valid()) return;
     setStatus("sending");
     try {
-      await submitNetlifyForm("driver-application", buildPayload());
+      await submitForm("driver-application", buildPayload());
       setStatus("done");
     } catch {
       setStatus("failed");
     }
   }
 
-  /* ---------- plain-text summary sent to Netlify (and shown on Review) ---------- */
+  /* ---------- plain-text summary sent to Telegram (and shown on Review) ---------- */
   function sections(): [string, string][] {
     const L = licenses
       .map((l, i) =>
